@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kren · Presentación de Sustentación Proyecto Final Interfaces en React</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #030712;
+      color: #f3f4f6;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    header {
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(3, 7, 18, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background: #f59e0b;
+      color: #030712;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .title-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .timer-badge {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 4rem;
+      position: relative;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1100px;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+    .slide.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #f59e0b;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      background: rgba(245, 158, 11, 0.1);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+    h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      color: #ffffff;
+    }
+    .highlight {
+      color: #f59e0b;
+    }
+    p.lead {
+      font-size: 1.2rem;
+      color: #9ca3af;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      transition: all 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(17, 24, 39, 0.9);
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+    .card p, .card li {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+    ul.check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    ul.check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+      color: #d1d5db;
+    }
+    ul.check-list li::before {
+      content: "✓";
+      color: #f59e0b;
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    footer {
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(3, 7, 18, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    button.nav-btn {
+      background: #1f2937;
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.6rem 1.25rem;
+      border-radius: 0.6rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    button.nav-btn:hover {
+      background: #f59e0b;
+      color: #030712;
+      border-color: #f59e0b;
+    }
+    button.nav-btn:disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #9ca3af;
+    }
+    .print-btn {
+      background: transparent;
+      color: #9ca3af;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+    @media print {
+      body {
+        overflow: visible;
+        height: auto;
+        background: #ffffff;
+        color: #000000;
+      }
+      header, footer {
+        display: none;
+      }
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        padding: 3rem 1rem;
+      }
+      .card {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        color: #000;
+      }
+      h1, h2, .card h3 {
+        color: #000000;
+      }
+      p.lead, .card p, ul.check-list li {
+        color: #374151;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabecera de la Presentación -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-badge">K</div>
+      <div>
+        <h3 style="font-weight: 900; font-size: 1rem; color: #fff;">KREN · SUSTENTACIÓN ORAL</h3>
+        <p class="title-sub">Proyecto Final Interfaces en React · UNIAJC</p>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="timer-badge">⏱ Tiempo Total: 10 Minutos (4 min Demo + 6 min Defensa)</div>
+      <button class="print-btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal de Slides -->
+  <main>
+
+    <!-- Slide 1: Portada & Agenda (a. Agenda) -->
+    <div class="slide active" id="slide-1">
+      <span class="slide-badge">Diapositiva 1 de 11 · Punto a</span>
+      <h1>Kren · Plataforma de <span class="highlight">Alquiler de Vehículos</span></h1>
+      <p class="lead">Solución web reactiva de alta eficiencia construida bajo React 18, Vite, Tailwind CSS y Context API.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Agenda Oficial de la Presentación (10 min):</h3>
+          <ul class="check-list">
+            <li><strong>b. Introducción:</strong> Problemática y contexto del negocio</li>
+            <li><strong>c. Maquetación:</strong> Arquitectura por componentes modulares</li>
+            <li><strong>d. Línea de Diseño:</strong> Sistema visual moderno y responsivo</li>
+            <li><strong>e. Vista de Biografía & Presentación:</strong> Hero banner e impacto</li>
+            <li><strong>f. Vista de Productos:</strong> Filtros, paginación y Sidebar</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Continuación de Agenda:</h3>
+          <ul class="check-list">
+            <li><strong>g. Stack Tecnológico & Estudios:</strong> Hooks, Promesas e IA</li>
+            <li><strong>h. Formulario de Contacto:</strong> Validaciones estrictas y Testimonios</li>
+            <li><strong>i. Propuesta de Valor:</strong> Pilares y diferenciación</li>
+            <li><strong>j. Demo en Vivo:</strong> Ejecución de 4 minutos sin fallos</li>
+            <li><strong>k. Conclusiones:</strong> Alcance técnico y aprendizajes clave</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Introducción (b. Introducción) -->
+    <div class="slide" id="slide-2">
+      <span class="slide-badge">Diapositiva 2 de 11 · Punto b</span>
+      <h2>Introducción & <span class="highlight">Línea de Negocio</span></h2>
+      <p class="lead">Línea seleccionada: <strong>3.35. Alquiler de vehículos</strong>. Problemática real y enfoque tecnológico en Santiago de Cali y Valle del Cauca.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="highlight">1. Problemática Detectada</h3>
+          <p>Opacidad en tarifas de rentadoras tradicionales, cargos ocultos por seguros en mostrador y procesos burocráticos con tiempos de espera de hasta 50 minutos.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">2. Solución Kren</h3>
+          <p>Digitalización integral de la flota vehicular en React con tarifas fijas 'All-Inclusive', entrega express en 8 minutos y pre-check-in transparente.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">3. Objetivos SMART</h3>
+          <p>Desarrollar una SPA modular en React con paginación funcional de 10 elementos, filtros multicriterio, ficha técnica de 8 atributos y validaciones robustas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Maquetación (c. Maquetación) -->
+    <div class="slide" id="slide-3">
+      <span class="slide-badge">Diapositiva 3 de 11 · Punto c</span>
+      <h2>Maquetación & <span class="highlight">Arquitectura de Componentes</span></h2>
+      <p class="lead">Estructura atómica y desacoplada garantizando reusabilidad, separación de responsabilidades y flujo unidireccional de datos.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Jerarquía de Componentes:</h3>
+          <ul class="check-list">
+            <li><strong>App.jsx:</strong> Orquestador global y consumidor de contexto</li>
+            <li><strong>VehiclesContext.jsx:</strong> Estado global con <code>useContext</code></li>
+            <li><strong>Vistas (Views):</strong> HomeView, VehiclesView, StackView, ContactView, ValuePropView</li>
+            <li><strong>Componentes UI:</strong> Navbar, HeroBanner, Filters, VehicleCard, VehicleSidebar, Pagination, ContactForm, Testimonials</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Patrones de Software Implementados:</h3>
+          <ul class="check-list">
+            <li><strong>Capa de Servicios Asíncronos:</strong> <code>vehicleService.js</code> con Promesas nativas</li>
+            <li><strong>Gestión de Estado:</strong> React Context API + Custom Hook <code>useVehicles()</code></li>
+            <li><strong>Props Tipadas & Eventos:</strong> Comunicación padre-hijo controlada</li>
+            <li><strong>Side-Effects:</strong> Ciclo de vida controlado mediante <code>useEffect</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Línea de Diseño (d. Línea de diseño) -->
+    <div class="slide" id="slide-4">
+      <span class="slide-badge">Diapositiva 4 de 11 · Punto d</span>
+      <h2>Línea de Diseño & <span class="highlight">Experiencia de Usuario (UX/UI)</span></h2>
+      <p class="lead">Sistema de diseño automotriz premium en tonalidades oscuras con acento Kren Amber (#f59e0b) para alta legibilidad y jerarquía visual.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="highlight">Paleta & Tipografía</h3>
+          <p>Base Slate 950 (#030712) con acentos dorados y ámbar. Tipografía Google Font <strong>Plus Jakarta Sans</strong> optimizada para densidad de datos técnicos y legibilidad móvil.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Micro-interacciones</h3>
+          <p>Hover dinámico en tarjetas, elevación suave (translate-y), animaciones de apertura suave en Sidebar y feedback inmediato de validaciones en campos.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Diseño Responsivo Total</h3>
+          <p>Maquetación Mobile-First con Tailwind CSS: cuadrículas flexibles de 1 columna en móvil, 2 en tablet y 3 columnas en pantallas de escritorio.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Vista de Biografía y Presentación (e. Vista de biografía y presentación) -->
+    <div class="slide" id="slide-5">
+      <span class="slide-badge">Diapositiva 5 de 11 · Punto e</span>
+      <h2>Vista de Presentación & <span class="highlight">Biografía de Impacto</span></h2>
+      <p class="lead">Cumplimiento estricto de los 7 requisitos de la rúbrica institucional UNIAJC.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Requisitos Evaluados:</h3>
+          <ul class="check-list">
+            <li><strong>Banner de presentación:</strong> Titular automotriz de impacto con iluminación CSS</li>
+            <li><strong>Navbar interactivo:</strong> Enlaces a las 5 vistas y botón de cotización rápida</li>
+            <li><strong>Imagen representativa:</strong> Fotografía de alta fidelidad con badges de garantía</li>
+            <li><strong>2 Botones Call To Action:</strong> "Explorar Flota" y "Cotizar & Reservar"</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Biografía Institucional (3 Elementos):</h3>
+          <ul class="check-list">
+            <li><strong>Elemento 1:</strong> Origen & Misión (desafío al modelo de rentadoras tradicionales)</li>
+            <li><strong>Elemento 2:</strong> Expansión Sostenible (flota híbrida y 100% eléctrica)</li>
+            <li><strong>Elemento 3:</strong> Respaldo Comunitario (red de auxilio 24/7 y entrega aeropuerto)</li>
+            <li><strong>Redes Sociales:</strong> 4 canales integrados (Instagram, LinkedIn, Facebook, WhatsApp)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Vista con el Listado de Proyectos/Productos (f. Vista de proyectos) -->
+    <div class="slide" id="slide-6">
+      <span class="slide-badge">Diapositiva 6 de 11 · Punto f</span>
+      <h2>Vista de Flota: <span class="highlight">Filtros, Paginación & Sidebar</span></h2>
+      <p class="lead">El núcleo transaccional del sistema: 10 elementos por página, 5 atributos en tarjeta y 8 atributos en el Sidebar.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="highlight">Filtros Multicriterio</h3>
+          <p><strong>Filtro 1 (Selector Obligatorio):</strong> Categoría (SUV, Sedán, Económico, Camioneta, etc.).<br><strong>Filtro 2 (Libre Elección):</strong> Transmisión.<br>Botón <em>Filtrar</em> y botón <em>Limpiar</em>.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Tarjeta (5 Atributos)</h3>
+          <ul class="check-list" style="font-size:0.85rem;">
+            <li>1. Nombre y Modelo</li>
+            <li>2. Categoría</li>
+            <li>3. Tarifa Diaria ($ COP)</li>
+            <li>4. Tipo de Transmisión</li>
+            <li>5. Capacidad de Pasajeros</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Sidebar (8 Atributos)</h3>
+          <p>Despliegue lateral con: 1. Modelo, 2. Año, 3. Categoría, 4. Precio/día, 5. Transmisión, 6. Pasajeros y Maletas, 7. Combustible y Eficiencia, 8. Sede de Recogida y Seguro.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Vista de Stack Tecnológico (g. Stack tecnológico) -->
+    <div class="slide" id="slide-7">
+      <span class="slide-badge">Diapositiva 7 de 11 · Punto g</span>
+      <h2>Stack Tecnológico, <span class="highlight">Herramientas de IA & Hitos</span></h2>
+      <p class="lead">Evidencia del dominio técnico y metodológico en ingeniería de interfaces web.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="highlight">3 Tarjetas de Stack con Imágenes</h3>
+          <p><strong>React 18:</strong> Componentes, Hooks, Virtual DOM.<br><strong>Tailwind CSS:</strong> Sistema de diseño utility-first.<br><strong>Vite & Context API:</strong> Empaquetado instantáneo y estado global.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">2 Herramientas de IA Utilizadas</h3>
+          <p><strong>Google Gemini / Antigravity:</strong> Arquitectura de componentes, contratos de Promesas y depuración de hooks.<br><strong>GitHub Copilot:</strong> Optimización de expresiones regulares y algoritmos de filtrado.</p>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Timeline de 3 Hitos</h3>
+          <p><strong>Fase 1:</strong> Levantamiento y especificación de datos.<br><strong>Fase 2:</strong> Programación React y Context API.<br><strong>Fase 3:</strong> Validaciones de formulario, optimización y build final.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: Vista de Formulario de Contacto (h. Formulario de contacto) -->
+    <div class="slide" id="slide-8">
+      <span class="slide-badge">Diapositiva 8 de 11 · Punto h</span>
+      <h2>Formulario de Contacto & <span class="highlight">Testimonios de Clientes</span></h2>
+      <p class="lead">Validaciones estrictas en JavaScript para máxima integridad y prevención de excepciones.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Validaciones Estrictas en JavaScript:</h3>
+          <ul class="check-list">
+            <li><strong>Nombre:</strong> Solo letras alfabéticas, máximo 20 caracteres</li>
+            <li><strong>Apellidos:</strong> Solo letras alfabéticas, máximo 20 caracteres</li>
+            <li><strong>Correo:</strong> Validación mediante expresión regular RFC estándar</li>
+            <li><strong>Teléfono:</strong> Solo permite caracteres numéricos (mínimo 7 dígitos)</li>
+            <li><strong>Descripción:</strong> Área de texto obligatoria (pre-poblada desde el Sidebar)</li>
+            <li><strong>Mensaje de Agradecimiento:</strong> Confirmación interactiva con datos del solicitante</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Mínimo 5 Mensajes de Testimonios:</h3>
+          <p>Integración de 5 reseñas de clientes corporativos y particulares con:</p>
+          <ul class="check-list">
+            <li>Calificación de 5 estrellas</li>
+            <li>Foto de perfil y fecha de alquiler</li>
+            <li>Nombre, cargo institucional y empresa</li>
+            <li>Reseña sobre puntualidad, estado mecánico y transparencia de precios</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: Vista de Propuesta de Valor (i. Propuesta de valor abierta) -->
+    <div class="slide" id="slide-9">
+      <span class="slide-badge">Diapositiva 9 de 11 · Punto i</span>
+      <h2>Propuesta de Valor: <span class="highlight">Diferenciación & Mercado</span></h2>
+      <p class="lead">Estructura abierta que aporta valor a la profesión y demuestra visión de negocio tecnológica.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Sección Principal: Pilares de Innovación</h3>
+          <ul class="check-list">
+            <li><strong>Tarifas All-Inclusive Reales:</strong> Seguro todo riesgo cero deducible y kilometraje libre</li>
+            <li><strong>Entrega Express en 8 Minutos:</strong> Cero filas y pre-check-in digital</li>
+            <li><strong>Movilidad Sostenible:</strong> 45% de la flota híbrida y 100% eléctrica</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Sección Secundaria: Comparativa de Mercado</h3>
+          <ul class="check-list">
+            <li><strong>Precios:</strong> Kren 100% transparentes vs tradicionales con sorpresas</li>
+            <li><strong>Tiempos:</strong> 8 min en Kren vs 35-60 min en rentadoras convencionales</li>
+            <li><strong>Póliza:</strong> Incluida en Kren vs costo extra diario abusivo</li>
+            <li><strong>Soporte:</strong> Asistencia vial 24/7 y monitoreo en tiempo real</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 10: Demostración en Vivo (j. Demo de 4 minutos) -->
+    <div class="slide" id="slide-10">
+      <span class="slide-badge">Diapositiva 10 de 11 · Punto j</span>
+      <h2>Demostración en Vivo <span class="highlight">(Tiempo: 4 Minutos)</span></h2>
+      <p class="lead">Puntos clave a demostrar en caliente ante los docentes de la UNIAJC:</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Flujo del Demo (Paso a Paso):</h3>
+          <ul class="check-list">
+            <li><strong>Minuto 1:</strong> Navegación por la Vista de Inicio (Hero, Biografía en 3 partes, Redes)</li>
+            <li><strong>Minuto 2:</strong> Catálogo de Vehículos: Demostración de las 5 propiedades en tarjetas</li>
+            <li><strong>Minuto 3:</strong> Interacción con Filtros (Selector Categoría y Transmisión) + Paginación (10 por página)</li>
+            <li><strong>Minuto 4:</strong> Apertura del Sidebar con los 8 atributos y validación en vivo del Formulario</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Garantías Técnicas del Software:</h3>
+          <ul class="check-list">
+            <li>Compilación en producción limpia sin errores (<code>vite build</code> OK)</li>
+            <li>Manejo de excepciones preventivo (evita caídas durante la prueba)</li>
+            <li>Respuestas asíncronas con Promesas que simulan latencia real de red</li>
+            <li>Diseño reactivo fluido y consistencia estética</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 11: Conclusiones (k. Conclusiones) -->
+    <div class="slide" id="slide-11">
+      <span class="slide-badge">Diapositiva 11 de 11 · Punto k</span>
+      <h2>Conclusiones & <span class="highlight">Preguntas del Jurado</span></h2>
+      <p class="lead">Consolidación del aprendizaje y alcance del proyecto integrador.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="highlight">Conclusiones Clave:</h3>
+          <ul class="check-list">
+            <li>Se cumplió el <strong>100% de los elementos de la rúbrica oficial</strong> logrando los 30 pts del código y 10 pts de avance.</li>
+            <li>La arquitectura con <strong>React Context API y Promesas</strong> demostró ser escalable, desacoplada y eficiente.</li>
+            <li>El sistema resuelve una problemática real de negocio en el sector de alquiler de vehículos con impacto positivo en la experiencia de usuario.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="highlight">Espacio para Preguntas de los Docentes:</h3>
+          <p style="margin-bottom: 1rem;">Estamos preparados para profundizar en cualquier aspecto técnico del código fuente (Hooks, Props, Promesas, Ciclo de Vida y Arquitectura MVC/Componentes).</p>
+          <div style="padding: 1rem; background: rgba(245, 158, 11, 0.1); border-radius: 0.75rem; border: 1px solid rgba(245, 158, 11, 0.3);">
+            <strong style="color: #fbbf24; font-size: 0.95rem;">¡Muchas gracias por su atención!</strong>
+            <p style="font-size: 0.85rem; color: #d1d5db; margin-top: 0.25rem;">UNIAJC · Programa de Sistemas de Información · Grupo 711</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pie de Navegación de Diapositivas -->
+  <footer>
+    <div class="slide-counter" id="counter">Diapositiva 1 de 11</div>
+    <div class="controls">
+      <button class="nav-btn" id="prev-btn" onclick="prevSlide()" disabled>← Anterior</button>
+      <button class="nav-btn" id="next-btn" onclick="nextSlide()">Siguiente →</button>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 11;
+
+    function updateSlide() {
+      // Ocultar todas las diapositivas
+      for (let i = 1; i <= totalSlides; i++) {
+        const el = document.getElementById(`slide-${i}`);
+        if (el) el.classList.remove('active');
+      }
+
+      // Mostrar la diapositiva actual
+      const activeEl = document.getElementById(`slide-${currentSlide}`);
+      if (activeEl) activeEl.classList.add('active');
+
+      // Actualizar contador
+      document.getElementById('counter').innerText = `Diapositiva ${currentSlide} de ${totalSlides}`;
+
+      // Actualizar botones
+      document.getElementById('prev-btn').disabled = (currentSlide === 1);
+      document.getElementById('next-btn').disabled = (currentSlide === totalSlides);
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    // Navegación con teclado (Flechas Izquierda / Derecha y Espacio)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>
