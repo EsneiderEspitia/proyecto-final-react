@@ -1,26 +1,25 @@
 # Kren · Diapositivas Oficiales para Sustentación (Contenido Markdown)
 > **Asignatura:** Interfaces en React · UNIAJC Grupo 711  
 > **Línea de Negocio:** 3.35. Alquiler de Vehículos  
-> **Estructura:** Agenda estricta de 11 puntos (a - k) según página 6 del documento oficial.
+> **Estructura:** Agenda de 10 diapositivas enfocada en la plataforma corporativa Kren.
 
 ---
 
-## Diapositiva 1 · a. Agenda
+## Diapositiva 1 · Agenda
 ### Kren · Plataforma de Alquiler de Vehículos
 *Solución Web Reactiva en React 18, Vite, Tailwind CSS y Context API*
 
-**Agenda Oficial de la Sustentación (10 Minutos):**
-- **a.** Agenda
-- **b.** Introducción & Problemática del Negocio
-- **c.** Maquetación & Arquitectura de Componentes
-- **d.** Línea de Diseño & Sistema Visual
-- **e.** Vista de Presentación & Biografía de Impacto
-- **f.** Vista de Proyectos/Productos (Filtros, Paginación, Sidebar)
-- **g.** Vista de Stack Tecnológico, IA & Hitos
-- **h.** Vista de Formulario de Contacto & Testimonios
-- **i.** Vista de Propuesta de Valor (Abierta)
-- **j.** Demostración en Vivo (Demo 4 Minutos)
-- **k.** Conclusiones & Espacio de Preguntas
+**Agenda de la Sustentación (10 Minutos):**
+- **1.** Agenda
+- **2.** Introducción & Problemática del Negocio
+- **3.** Maquetación & Arquitectura de Componentes
+- **4.** Línea de Diseño & Sistema Visual
+- **5.** Vista de Presentación & Biografía de Impacto
+- **6.** Vista de Proyectos/Productos (Filtros, Paginación, Sidebar)
+- **7.** Vista de Formulario de Contacto & Testimonios
+- **8.** Vista de Propuesta de Valor (Abierta)
+- **9.** Demostración en Vivo (Demo 4 Minutos)
+- **10.** Conclusiones & Espacio de Preguntas
 
 ---
 
@@ -91,20 +90,7 @@
 
 ---
 
-## Diapositiva 7 · g. Vista de Stack Tecnológico y Estudios
-### Ingeniería de Software y Herramientas Modernas
-- **3 Tarjetas de Stack con Imágenes:**
-  - *React 18 & ES6+:* Virtual DOM, useState, useEffect, useContext.
-  - *Tailwind CSS:* Maquetación atómica y sistema de diseño responsivo.
-  - *Vite & Context API:* Hot Module Replacement y gestión de estado global.
-- **2 Herramientas de IA Utilizadas:**
-  - *Google Gemini / Antigravity IDE:* Diseño de contratos de datos y arquitectura reactiva.
-  - *GitHub Copilot:* Algoritmos de filtrado funcional y validación de expresiones regulares.
-- **Timeline de 3 Hitos:** Fases de Levantamiento, Desarrollo React y Validación de Calidad.
-
----
-
-## Diapositiva 8 · h. Vista de Formulario de Contacto
+## Diapositiva 7 · Vista de Formulario de Contacto
 ### Validaciones Estrictas y Testimonios
 - **Validaciones en JavaScript sin Excepciones:**
   - *Nombre:* Solo letras, máx 20 caracteres.
@@ -118,7 +104,7 @@
 
 ---
 
-## Diapositiva 9 · i. Vista de Propuesta de Valor
+## Diapositiva 8 · Vista de Propuesta de Valor
 ### Innovación y Ventajas Competitivas
 - **Sección Principal Abierta:**
   - Tarifas *All-Inclusive* transparentes sin depósitos sorpresa.
@@ -130,7 +116,7 @@
 
 ---
 
-## Diapositiva 10 · j. Demo en Vivo (4 Minutos)
+## Diapositiva 9 · Demo en Vivo (4 Minutos)
 ### Puntos Clave a Demostrar al Jurado
 1. **Minuto 1:** Presentación, Navbar fijo, Biografía en 3 partes y Redes Sociales.
 2. **Minuto 2:** Flota de Vehículos: visualización de las 5 propiedades en tarjetas.
@@ -139,9 +125,9 @@
 
 ---
 
-## Diapositiva 11 · k. Conclusiones
+## Diapositiva 10 · Conclusiones
 ### Balance Técnico del Proyecto Integrador
-- Cumplimiento del **100% de los criterios de la rúbrica oficial UNIAJC** (100 puntos = Nota 5.0).
+- Implementación enfocada 100% en la línea de negocio **3.35. Alquiler de vehículos** con identidad corporativa **Kren**.
 - Dominio integral de **JavaScript asíncrono con Promesas** y **React Hooks (`useState`, `useEffect`, `useContext`)**.
 - Aplicativo compilado para producción (`vite build` exitoso sin advertencias ni errores).
 - **¡Muchas gracias! Abrimos espacio para preguntas del jurado.**

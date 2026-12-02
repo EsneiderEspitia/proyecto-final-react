@@ -11,12 +11,12 @@ import { Filter, RotateCcw, Search, Sparkles, Layers, SlidersHorizontal } from '
 import { useVehicles } from '../context/VehiclesContext';
 
 export const Filters = () => {
-  const { 
-    filters, 
-    categories, 
-    transmissions, 
-    handleFilterChange, 
-    applyFilters, 
+  const {
+    filters,
+    categories,
+    transmissions,
+    handleFilterChange,
+    applyFilters,
     clearFilters,
     totalVehicles,
     isLoading
@@ -29,7 +29,7 @@ export const Filters = () => {
 
   return (
     <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl mb-10">
-      
+
       {/* Cabecera de la sección de filtros */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
         <div className="flex items-center gap-3">
@@ -54,11 +54,11 @@ export const Filters = () => {
 
       {/* Formulario de Filtros */}
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        
+
         {/* FILTRO 1 (SELECTOR OBLIGATORIO): Categoría del vehículo */}
         <div className="md:col-span-4 space-y-2">
           <label htmlFor="filter-category" className="block text-xs font-bold uppercase tracking-wider text-amber-400">
-            Filtro 1 · Categoría (Selector) *
+            Categoría
           </label>
           <div className="relative">
             <select
@@ -69,7 +69,7 @@ export const Filters = () => {
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat} className="bg-slate-900 text-white">
-                  {cat === 'Todas' ? 'Todas las Categorías' : `Categoría: ${cat}`}
+                  {cat === 'Todas' ? 'Todas las Categorías' : `${cat}`}
                 </option>
               ))}
             </select>
@@ -82,7 +82,7 @@ export const Filters = () => {
         {/* FILTRO 2 (LIBRE ELECCIÓN): Tipo de Transmisión */}
         <div className="md:col-span-3 space-y-2">
           <label htmlFor="filter-transmission" className="block text-xs font-bold uppercase tracking-wider text-amber-400">
-            Filtro 2 · Transmisión (Libre) *
+            Transmisión
           </label>
           <div className="relative">
             <select
@@ -93,7 +93,7 @@ export const Filters = () => {
             >
               {transmissions.map((trans) => (
                 <option key={trans} value={trans} className="bg-slate-900 text-white">
-                  {trans === 'Todas' ? 'Cualquier Transmisión' : `Transmisión: ${trans}`}
+                  {trans === 'Todas' ? 'Cualquier Transmisión' : `${trans}`}
                 </option>
               ))}
             </select>
@@ -123,7 +123,7 @@ export const Filters = () => {
 
         {/* BOTONES OBLIGATORIOS: Filtrar y Limpiar Filtros */}
         <div className="md:col-span-3 flex items-center gap-2">
-          
+
           {/* Botón de Filtrar */}
           <button
             type="submit"

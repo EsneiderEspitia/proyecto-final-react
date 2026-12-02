@@ -25,7 +25,7 @@ Este proyecto implementa y evidencia el 100% de los elementos técnicos requerid
 - **Procesos Asíncronos con Promesas:** Simulación de consumo de APIs REST mediante `Promise` con temporizadores controlados, estados de carga (`isLoading`), captura de errores (`error`) y respuestas estructuradas con `async / await`.
 
 ### 2.2. Conceptos Fundamentales de React
-- **Creación de Componentes:** Componentes funcionales desacoplados y reutilizables bajo arquitectura atómica (`Navbar`, `Footer`, `HeroBanner`, `VehicleCard`, `VehicleSidebar`, `Filters`, `Pagination`, `ContactForm`, `StackSection`, `ValuePropSection`).
+- **Creación de Componentes:** Componentes funcionales desacoplados y reutilizables bajo arquitectura atómica (`Navbar`, `Footer`, `HeroBanner`, `VehicleCard`, `VehicleSidebar`, `Filters`, `Pagination`, `ContactForm`, `ValuePropSection`).
 - **Uso de Props:** Comunicación unidireccional estricta, paso de callbacks para navegación reactiva, props de configuración y preselección de vehículos.
 - **Ciclo de Vida de los Componentes:** Monitoreo y control del montaje, actualización y desmontaje con flags de memoria (`isMounted`) y limpieza de listeners del DOM.
 - **Manejo de Estado con `useState`:** Estados locales para vistas, formularios, validaciones de campos en caliente y visibilidad de controles.
@@ -36,11 +36,11 @@ Este proyecto implementa y evidencia el 100% de los elementos técnicos requerid
 
 ## 3. Arquitectura y Módulos del Sistema (Vistas del Sistema)
 
-El sistema se estructura en 5 vistas maestras independientes y navegables:
+El sistema se estructura en 4 vistas maestras independientes y navegables:
 
 ### 3.1. Vista de Presentación y Biografía (`HomeView.jsx`)
 - **Banner de Presentación:** Cabecera de impacto visual con titulares automotrices y micro-métricas de confianza.
-- **Navbar & Header:** Barra de navegación superior fija (*sticky*) con logo Kren, enlaces directos a las 5 secciones y botón CTA para cotización rápida.
+- **Navbar & Header:** Barra de navegación superior fija (*sticky*) con logo Kren, enlaces directos a las 4 secciones y botón CTA para cotización rápida.
 - **Imagen Representativa:** Fotografía de alta fidelidad de la flota con badges de garantía y disponibilidad 24/7.
 - **2 Botones Call To Action (CTA):**
   1. *Explorar Flota de Vehículos:* Redirige a la vista de proyectos.
@@ -82,12 +82,7 @@ El sistema se estructura en 5 vistas maestras independientes y navegables:
     8. Sede de Recogida y Cobertura de Seguro Todo Riesgo.
   - Botón directo *Cotizar / Reservar Este Vehículo* (prellena la solicitud en el formulario).
 
-### 3.3. Vista de Stack Tecnológico y Estudios (`StackView.jsx`)
-- **Stack Implementado:** Mínimo 3 tarjetas con imágenes de alta calidad (React 18, Tailwind CSS, Vite & Context API) con descripción técnica y capacidades.
-- **Herramientas de Inteligencia Artificial:** 2 herramientas documentadas (Google Gemini / Antigravity IDE y GitHub Copilot / v0) detallando su rol en la aceleración del código y arquitectura de datos.
-- **Timeline de Trayectoria (3 Fases):** Línea de tiempo estructurada con las fases de Levantamiento, Desarrollo React y Validación/Pruebas de Calidad.
-
-### 3.4. Vista de Formulario de Contacto / Reserva (`ContactView.jsx`)
+### 3.3. Vista de Formulario de Contacto / Reserva (`ContactView.jsx`)
 - **Validaciones Estrictas en JavaScript:**
   - *Nombre:* Solo permite caracteres alfabéticos, longitud máxima de 20 caracteres.
   - *Apellidos:* Solo permite caracteres alfabéticos, longitud máxima de 20 caracteres.
@@ -98,7 +93,7 @@ El sistema se estructura en 5 vistas maestras independientes y navegables:
 - **Mensaje de Agradecimiento:** Alerta interactiva que confirma el nombre y datos de contacto del solicitante.
 - **Sección de Testimonios:** Mínimo 5 testimonios detallados de clientes reales con calificaciones de 5 estrellas, rol corporativo y fechas.
 
-### 3.5. Vista de Propuesta de Valor (`ValuePropView.jsx`)
+### 3.4. Vista de Propuesta de Valor (`ValuePropView.jsx`)
 - **Sección Principal Abierta:** Los 3 pilares de innovación (Tarifas All-Inclusive sin depósitos ocultos, Entrega Express en 8 minutos y Flota Híbrida/Eléctrica).
 - **Sección Secundaria Abierta:** Matriz comparativa entre Kren Alquiler Digital y las Rentadoras Tradicionales del mercado.
 - **Footer:** Cierre institucional con enlaces y créditos de autoría.
@@ -122,8 +117,7 @@ final-project/
 │   │   └── VehiclesContext.jsx    # Estado global con useContext (flota, filtros, sidebar)
 │   ├── data/
 │   │   ├── vehiclesData.js        # Catálogo de vehículos con 8 atributos canónicos
-│   │   ├── testimonialsData.js    # 5 Testimonios de clientes con calificaciones
-│   │   └── stackData.js           # Tecnologías, herramientas IA y timeline
+│   │   └── testimonialsData.js    # 5 Testimonios de clientes con calificaciones
 │   ├── services/
 │   │   └── vehicleService.js      # Capa asíncrona con Promesas y async/await
 │   ├── components/
@@ -135,16 +129,14 @@ final-project/
 │   │   ├── VehicleSidebar.jsx     # Sidebar de detalle con los 8 atributos completos
 │   │   ├── Pagination.jsx         # Paginación funcional de 10 elementos por página
 │   │   ├── ContactForm.jsx        # Formulario con validaciones estrictas y testimonios (5)
-│   │   ├── StackSection.jsx       # Tarjetas de stack, IA y timeline de ingeniería
 │   │   └── ValuePropSection.jsx   # Pilares de valor y tabla comparativa de mercado
 │   └── views/
 │       ├── HomeView.jsx           # Vista de Presentación y Biografía
 │       ├── VehiclesView.jsx       # Vista de Proyectos / Flota de Vehículos
-│       ├── StackView.jsx          # Vista de Stack Tecnológico y Estudios
 │       ├── ContactView.jsx        # Vista de Formulario de Contacto
 │       └── ValuePropView.jsx      # Vista de Propuesta de Valor
 ├── presentacion-kren-react.html   # Diapositivas interactivas para sustentación en vivo
-├── SLIDES.md                      # Contenido formal de diapositivas según agenda oficial
+├── SLIDES.md                      # Contenido formal de diapositivas para sustentación
 └── GUIA_SUSTENTACION_5.0.md       # Guion oral de 10 minutos y banco de preguntas difíciles
 ```
 
@@ -192,14 +184,11 @@ final-project/
 | **Lista y Filtros** | Filtro 1 (Selector) y Filtro 2 (Libre) | `Filters.jsx` con Categoría (selector) y Transmisión | **2 pts** |
 | **Paginación funcional**| 10 elementos por página obligatorios | `Pagination.jsx` conectado a `VehiclesContext` | **2 pts** |
 | **Detalle del proyecto**| Ver Detalle en Sidebar con 8 atributos | `VehicleSidebar.jsx` con los 8 atributos especificados | **2 pts** |
-| **Stack tech** | Mínimo 3 tarjetas con imágenes | 3 tarjetas (React 18, Tailwind, Vite) en `StackSection.jsx` | **2 pts** |
-| **AI tools list** | Mínimo 2 herramientas de IA utilizadas | Gemini/Antigravity y Copilot/v0 con su impacto real | **2 pts** |
-| **Work experience** | Timeline con mínimo 3 experiencias | Timeline con 3 fases de ingeniería en `StackSection.jsx` | **2 pts** |
 | **Formulario** | Validaciones: letras max 20, correo, nums| `ContactForm.jsx` con validaciones regex y límites | **2 pts** |
 | **Testimonios** | Mínimo 5 mensajes de testimonios | 5 testimonios con foto, estrellas y reseña corporativa | **2 pts** |
 | **Secciones Propuesta**| Mínimo 2 secciones abiertas y footer | 2 secciones (Pilares + Tabla comparativa) y CTA | **2 pts** |
 | **Readme document** | Explicación técnica de módulos y uso | Este archivo `README.md` exhaustivo y detallado | **2 pts** |
-| **Total Código Final**| **Suma de ítems técnicos de la rúbrica** | **100% implementado y validado en producción** | **30 / 30 pts** |
+| **Total Aplicado** | **Ítems de la plataforma empresarial** | **100% implementado y validado en producción** | **24 / 24 pts** |
 
 ---
 

@@ -10,7 +10,6 @@ export const Navbar = ({ currentView, setCurrentView }) => {
   const navLinks = [
     { id: 'inicio', label: 'Inicio & Empresa' },
     { id: 'flota', label: 'Flota de Vehículos' },
-    { id: 'stack', label: 'Stack Tecnológico' },
     { id: 'contacto', label: 'Contacto & Reserva' },
     { id: 'propuesta', label: 'Propuesta de Valor' },
   ];
