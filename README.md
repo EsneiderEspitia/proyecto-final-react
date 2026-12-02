@@ -2,7 +2,6 @@
 > **Proyecto Final: Interfaces en React — Grupo 711**  
 > **Institución Universitaria Antonio José Camacho (UNIAJC)**  
 > **Línea de Negocio Seleccionada:** `3.35. Alquiler de vehículos`  
-> **Calificación Objetivo:** 100 / 100 Puntos (Nota 5.0)
 
 ---
 
