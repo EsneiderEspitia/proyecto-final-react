@@ -10,12 +10,11 @@ import { VehicleSidebar } from './components/VehicleSidebar';
 // Vistas del Sistema
 import { HomeView } from './views/HomeView';
 import { VehiclesView } from './views/VehiclesView';
-import { StackView } from './views/StackView';
 import { ContactView } from './views/ContactView';
 import { ValuePropView } from './views/ValuePropView';
 
 export function App() {
-  // Estado para la vista activa ('inicio', 'flota', 'stack', 'contacto', 'propuesta')
+  // Estado para la vista activa ('inicio', 'flota', 'contacto', 'propuesta')
   const [currentView, setCurrentView] = useState('inicio');
   
   // Vehículo preseleccionado para el formulario de contacto al presionar "Reservar" en el Sidebar
@@ -28,8 +27,6 @@ export function App() {
         return <HomeView setCurrentView={setCurrentView} />;
       case 'flota':
         return <VehiclesView />;
-      case 'stack':
-        return <StackView />;
       case 'contacto':
         return <ContactView preselectedVehicle={preselectedVehicle} />;
       case 'propuesta':

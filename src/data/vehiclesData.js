@@ -20,7 +20,7 @@ export const initialVehicles = [
     featured: true,
     rating: 4.9,
     reviewsCount: 38,
-    image: "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?q=80&w=931&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Espaciosa SUV híbrida con tracción integral AWD, conectividad Apple CarPlay/Android Auto y asistente de mantenimiento de carril."
   },
   {
@@ -41,7 +41,7 @@ export const initialVehicles = [
     featured: true,
     rating: 4.8,
     reviewsCount: 45,
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1756664825476-0b78d1f1b5d0?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Sedán de alta gama con acabados de cuero, sistema de sonido Bose de 12 parlantes y tecnología Skyactiv para máximo confort en carretera."
   },
   {
@@ -62,7 +62,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.7,
     reviewsCount: 52,
-    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1589911959823-57abc9277421?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Compacto ágil y económico con motor turbo eficiente, 6 airbags, Wi-Fi 4G nativo a bordo y dirección electroasistida."
   },
   {
@@ -83,7 +83,7 @@ export const initialVehicles = [
     featured: true,
     rating: 5.0,
     reviewsCount: 61,
-    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?q=80&w=851&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "La camioneta 4x4 por excelencia para trabajo pesado o viajes todo terreno. Bloqueo de diferencial trasero y suspensión reforzada."
   },
   {
@@ -125,7 +125,7 @@ export const initialVehicles = [
     featured: true,
     rating: 4.9,
     reviewsCount: 34,
-    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80",
+    image: "https://quatrorodas.abril.com.br/wp-content/uploads/2023/04/BYD-Song-PLUS-EV-1-e1681310546514.jpg",
     description: "La SUV híbrida enchufable líder en tecnología. Pantalla giratoria de 15.6 pulgadas, asistencias avanzadas ADAS y máxima suavidad de marcha."
   },
   {
@@ -146,7 +146,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.6,
     reviewsCount: 78,
-    image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1628066961967-de52104e87a4?q=80&w=388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "El vehículo urbano más práctico de Cali. Fácil de estacionar, ultra bajo consumo de combustible y aire acondicionado de alto rendimiento."
   },
   {
@@ -167,7 +167,7 @@ export const initialVehicles = [
     featured: true,
     rating: 4.8,
     reviewsCount: 42,
-    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1663576242343-3754bafa527c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Gran SUV para viajes familiares o corporativos de 7 plazas. Techo panorámico de doble panel, tracción 4WD con selector de terrenos."
   },
   {
@@ -188,7 +188,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.7,
     reviewsCount: 39,
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1654554584641-1266def1cd14?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Ingeniería alemana enfocada en el confort. Climatizador bizona Climatronic, Digital Cockpit configurable e iluminación ambiental LED."
   },
   {
@@ -209,7 +209,7 @@ export const initialVehicles = [
     featured: true,
     rating: 5.0,
     reviewsCount: 57,
-    image: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1720802151165-a0e3faf2db05?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Aceleración de 0 a 100 km/h en 4.4 segundos, piloto automático Autopilot básico y cabina minimalista con pantalla central de 15.4 pulgadas."
   },
   {
@@ -230,7 +230,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.8,
     reviewsCount: 31,
-    image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80",
+    image: "https://tse3.mm.bing.net/th/id/OIP.vJGSyqEVAsVHAPg5beiR4AHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     description: "Pick-up de alta resistencia con suspensión multilink trasera para un viaje suave en carretera y firmeza imbatible en trocha."
   },
   {
@@ -251,7 +251,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.7,
     reviewsCount: 66,
-    image: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1658504010272-0ee9efe72239?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "La camioneta preferida de Colombia por su altura al piso de 21 cm, excelente torque a bajas revoluciones y versatilidad."
   },
   {
@@ -293,7 +293,7 @@ export const initialVehicles = [
     featured: true,
     rating: 5.0,
     reviewsCount: 41,
-    image: "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1547744152-14d985cb937f?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "El mítico pony car americano con rugido inconfundible, modos de manejo Pista/Deporte y suspensión adaptativa MagneRide."
   },
   {
@@ -314,7 +314,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.8,
     reviewsCount: 84,
-    image: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1605270396307-d00ba5cda1d0?q=80&w=773&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Excelente relación costo-beneficio, exento de pico y placa ambiental en ciudades principales, compacto y muy divertido de manejar."
   },
   {
@@ -335,7 +335,7 @@ export const initialVehicles = [
     featured: true,
     rating: 4.9,
     reviewsCount: 36,
-    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+    image: "https://tse2.mm.bing.net/th/id/OIP.9FCUDtkXEznEZuPmAskBgAHaF3?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     description: "Ícono todoterreno descapotable con ejes Dana 44, desconexión de barra estabilizadora delantera y neumáticos All-Terrain."
   },
   {
@@ -356,7 +356,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.7,
     reviewsCount: 30,
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
+    image: "https://tse3.mm.bing.net/th/id/OIP.qwAZHXfxKTdEw7gEp9FO8AHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     description: "Diseño futurista con luces paramétricas ocultas, botón de encendido remoto desde la llave y cámara de visión 360 grados."
   },
   {
@@ -377,7 +377,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.8,
     reviewsCount: 48,
-    image: "https://images.unsplash.com/photo-1581540222194-0def2dda95b8?auto=format&fit=crop&w=800&q=80",
+    image: "https://tse3.mm.bing.net/th/id/OIP.ru8sGkAmOgJI7IJhnE9NxwHaFk?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     description: "SUV urbana compacta con frenado autónomo de emergencia, asistente de estacionamiento semi-automático y techo solar panorámico."
   },
   {
@@ -419,7 +419,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.7,
     reviewsCount: 35,
-    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80",
+    image: "https://tse2.mm.bing.net/th/id/OIP.vP8xzcvcOrH2FEzXGohB-wHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     description: "El eléctrico más amigable para moverse por el Valle del Cauca sin emisiones ni ruidos. Silencio total de marcha y carga rápida DC."
   },
   {
@@ -440,7 +440,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.8,
     reviewsCount: 28,
-    image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80",
+    image: "https://tse1.mm.bing.net/th/id/OIP.G-1I6T1lm0uVKwXSdk8uQwHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     description: "Robustez probada con capacidad de vadeo de 80 cm y pantalla táctil SYNC 4 con compatibilidad inalámbrica."
   },
   {
@@ -461,7 +461,7 @@ export const initialVehicles = [
     featured: false,
     rating: 4.7,
     reviewsCount: 33,
-    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1625037669075-e5472e080265?q=80&w=416&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     description: "Diseño audaz con iluminación Signature Lighting, excelente espacio interior y conectividad total para toda la familia."
   }
 ];

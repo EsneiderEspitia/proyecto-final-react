@@ -12,20 +12,20 @@
 //   8. Sede de Recogida / Cobertura y Seguro incluido
 
 import React, { useEffect } from 'react';
-import { 
-  X, 
-  Car, 
-  Calendar, 
-  Layers, 
-  DollarSign, 
-  Gauge, 
-  Users, 
-  Briefcase, 
-  Fuel, 
-  MapPin, 
-  ShieldCheck, 
-  CheckCircle2, 
-  PhoneCall, 
+import {
+  X,
+  Car,
+  Calendar,
+  Layers,
+  DollarSign,
+  Gauge,
+  Users,
+  Briefcase,
+  Fuel,
+  MapPin,
+  ShieldCheck,
+  CheckCircle2,
+  PhoneCall,
   Star,
   Zap,
   Info
@@ -67,18 +67,18 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      
+
       {/* Backdrop oscuro con desenfoque */}
-      <div 
+      <div
         className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300"
         onClick={closeSidebar}
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        
+
         {/* Contenedor del Sidebar */}
         <div className="w-screen max-w-lg bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300">
-          
+
           {/* Cabecera del Sidebar */}
           <div className="p-6 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-slate-900/95 backdrop-blur-md z-10">
             <div className="flex items-center gap-2.5">
@@ -102,7 +102,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
 
           {/* Cuerpo con los 8 Atributos Obligatorios */}
           <div className="p-6 space-y-6 flex-1">
-            
+
             {isLoadingDetail ? (
               <div className="flex flex-col items-center justify-center py-20 space-y-3">
                 <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
@@ -128,19 +128,19 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
 
                 {/* ATRIBUTO 1: Nombre y Modelo Completo */}
                 <div className="space-y-1">
-                  <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">Atributo 1 · Modelo & Marca</span>
+                  <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">Modelo & Marca</span>
                   <h2 className="text-2xl font-black text-white">{selectedVehicle.name}</h2>
                   <p className="text-xs text-slate-400">{selectedVehicle.description}</p>
                 </div>
 
                 {/* LISTA COMPLETA DE LOS 8 ATRIBUTOS EN TARJETAS TÉCNICAS */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  
+
                   {/* ATRIBUTO 2: Año del vehículo */}
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <Calendar className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 2 · Año</span>
+                      <span>Año</span>
                     </div>
                     <p className="text-base font-bold text-white">{selectedVehicle.year}</p>
                   </div>
@@ -149,7 +149,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <Layers className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 3 · Categoría</span>
+                      <span>Categoría</span>
                     </div>
                     <p className="text-base font-bold text-amber-400">{selectedVehicle.category}</p>
                   </div>
@@ -158,7 +158,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1 col-span-2">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <DollarSign className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 4 · Tarifa Diaria Fija</span>
+                      <span>Tarifa Diaria Fija</span>
                     </div>
                     <div className="flex items-baseline gap-2">
                       <p className="text-2xl font-black text-amber-400">{formatCOP(selectedVehicle.pricePerDay)}</p>
@@ -170,7 +170,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <Gauge className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 5 · Transmisión</span>
+                      <span>Transmisión</span>
                     </div>
                     <p className="text-sm font-bold text-white">{selectedVehicle.transmission}</p>
                   </div>
@@ -179,7 +179,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <Users className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 6 · Capacidad</span>
+                      <span>Capacidad</span>
                     </div>
                     <p className="text-sm font-bold text-white">{selectedVehicle.passengers} Pasajeros</p>
                     <p className="text-[11px] text-slate-400">{selectedVehicle.luggage}</p>
@@ -189,7 +189,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1 col-span-2">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <Fuel className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 7 · Combustible & Eficiencia</span>
+                      <span>Combustible & Eficiencia</span>
                     </div>
                     <p className="text-sm font-bold text-white">{selectedVehicle.fuel}</p>
                     <p className="text-xs text-emerald-400 font-medium">Rendimiento estimado: {selectedVehicle.consumption}</p>
@@ -199,7 +199,7 @@ export const VehicleSidebar = ({ setCurrentView, setPreselectedVehicle }) => {
                   <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2 col-span-2">
                     <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
                       <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Atributo 8 · Sede de Entrega & Cobertura</span>
+                      <span>Sede de Entrega & Cobertura</span>
                     </div>
                     <div className="space-y-1 text-xs">
                       <p className="font-semibold text-white flex items-center gap-1.5">

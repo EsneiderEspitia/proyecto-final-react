@@ -40,11 +40,6 @@ export const Footer = ({ setCurrentView }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => { setCurrentView('stack'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-amber-400 transition-colors">
-                  Stack Tecnológico & IA
-                </button>
-              </li>
-              <li>
                 <button onClick={() => { setCurrentView('contacto'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-amber-400 transition-colors">
                   Contacto & Reservas
                 </button>

@@ -19,7 +19,7 @@ Los profesores de la UNIAJC son muy rigurosos con el cronómetro. La distribuci�
 | Minuto | Actividad | Objetivo Técnico |
 | :---: | :--- | :--- |
 | **0:00 - 1:30** | Diapositivas 1 a 4 (Introducción, Negocio Kren, Arquitectura) | Establecer la problemática del alquiler de autos y la arquitectura de componentes React. |
-| **1:30 - 3:00** | Diapositivas 5 a 9 (Vistas del Sistema y Rúbrica) | Demostrar cómo se cumplió cada uno de los requisitos del documento oficial. |
+| **1:30 - 3:00** | Diapositivas 5 a 8 (Vistas del Sistema y Rúbrica) | Demostrar cómo se cumplió cada uno de los requisitos del producto empresarial. |
 | **3:00 - 7:00** | **DEMO EN VIVO (4 Minutos Obligatorios)** | Mostrar el aplicativo 100% operativo en el navegador sin fallos. |
 | **7:00 - 10:00** | Preguntas y Respuestas Técnicas de los Docentes | Responder con dominio técnico de JavaScript y React. |
 
